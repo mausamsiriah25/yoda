@@ -1,0 +1,99 @@
+2048 GAME DESIGN DOCUMENT — VERSION 1.0
+
+1.  CONCEPT A polished browser puzzle based on sliding numbered tiles on
+    a 4×4 grid. Matching tiles combine into a larger value. The
+    objective is to create the 2048 tile, while players may continue to
+    chase a higher score.
+
+Genre: number puzzle / strategy. Mode: single-player score puzzle.
+Platform: browser desktop and mobile.
+
+2.  CORE RULES
+
+-   The board begins with two tiles, usually values 2 or 4.
+-   Player moves all tiles in one direction: up, down, left or right.
+-   Tiles slide as far as possible.
+-   Two tiles with the same value merge into one tile with their sum.
+-   A tile created by a merge cannot merge again in the same move.
+-   After a valid move, one new tile appears in an empty cell.
+-   An invalid move does not spawn a new tile.
+-   Game ends when no valid moves remain.
+-   Reaching 2048 triggers a milestone celebration; the player may
+    continue.
+
+3.  CONTROLS Desktop: Arrow keys or WASD. Mobile: swipe in a direction.
+    Optional buttons: Undo, New Game, Continue after 2048. Prevent page
+    scrolling while the player swipes inside the game board.
+
+4.  GAME FLOW
+
+-   Title screen or direct board start.
+-   Show score and best score.
+-   Player makes directional moves.
+-   Tiles slide and merge with clear animations.
+-   New tile appears after a valid move.
+-   Reaching 2048 displays a milestone overlay.
+-   No available moves triggers game over.
+-   Player can undo the last move or start a new game.
+
+5.  GAME MODES Classic 4×4: main mode. Small Board: optional 3×3
+    challenge. Large Board: optional 5×5 challenge. Daily Seed: same
+    initial random sequence for all players. First release should focus
+    on Classic 4×4 and reliable undo.
+
+6.  SCORING AND PROGRESSION
+
+-   When tiles merge, add the resulting tile value to the score.
+-   Track best score and highest tile reached.
+-   Award achievements for first 128, 512, 1024 and 2048 tile.
+-   Optional badges for reaching 2048 with a move limit.
+-   Leaderboards should distinguish modes and board sizes.
+
+7.  VISUAL AND AUDIO DIRECTION
+
+-   Clean, legible board with rounded tiles.
+-   Tile values must remain readable at all sizes.
+-   Use a carefully selected palette with sufficient contrast.
+-   Each tile value can have a distinct background treatment.
+-   Animate slide and merge without delaying input excessively.
+-   Add a subtle merge sound and milestone celebration.
+-   Include reduced-motion and mute settings.
+
+8.  FAIRNESS AND USABILITY
+
+-   Undo should restore the complete previous board, score and random
+    state where practical.
+-   Confirm before starting a new game if a run is in progress.
+-   Support keyboard, touch and accessible buttons.
+-   Do not rely only on colour to distinguish tile values.
+-   Preserve board state on refresh where possible.
+
+9.  TECHNICAL PLAN
+
+-   Implement rules in a pure TypeScript game engine independent of the
+    UI.
+-   Represent the board as a 4×4 matrix of numbers or empty cells.
+-   Implement movement by processing rows or columns in the requested
+    direction: compress, merge once, then compress again.
+-   Spawn a new tile only after a board-changing move.
+-   Keep a history snapshot for undo.
+-   Use CSS Grid for the board and CSS / Motion for transitions.
+-   Save current game, best score and settings locally.
+-   For daily seeded games, use a deterministic random generator.
+-   Validate score submissions on the server if online rankings are
+    added.
+
+10. FIRST RELEASE CHECKLIST [ ] Four directional moves work. [ ] Tiles
+    slide to the correct edge. [ ] Equal tiles merge exactly once per
+    move. [ ] Invalid moves do not spawn tiles. [ ] New tile appears in
+    an empty cell. [ ] Score updates correctly. [ ] 2048 milestone and
+    continue flow work. [ ] Game-over detection is correct. [ ] Undo
+    restores board and score. [ ] Keyboard and touch controls work. [ ]
+    Best score and active game persist.
+
+11. BUILD MILESTONES A. Pure movement and merge logic with unit
+    tests. B. Board UI, tile animation and score. C. Spawn logic,
+    game-over and 2048 milestone. D. Undo, persistence and responsive
+    controls. E. Daily challenge and leaderboard readiness.
+
+END — 2048

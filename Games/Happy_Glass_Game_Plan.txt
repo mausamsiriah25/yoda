@@ -1,0 +1,139 @@
+HAPPY GLASS GAME DESIGN DOCUMENT — VERSION 1.0 Working title: HAPPY
+GLASS — THE WATER PUZZLE
+
+1.  CONCEPT A cheerful physics puzzle in which the player draws one or
+    more lines to guide water from a tap into an empty glass. The glass
+    becomes happy when enough water reaches its fill target and remains
+    inside long enough to complete the level.
+
+This is an original game inspired by the broad draw-a-line water puzzle
+genre. Use original characters, levels, artwork, sounds and branding.
+
+Genre: physics / drawing puzzle. Mode: single-player, level-based.
+Platform: browser desktop and mobile.
+
+2.  CORE RULES
+
+-   Each level contains a water source, a glass, obstacles and a drawing
+    area.
+-   The player draws lines or shapes with a limited ink budget.
+-   Once the player releases the pointer or finger, water begins
+    flowing.
+-   Water follows gravity and collides with the glass, lines and level
+    obstacles.
+-   The glass must collect at least the required fill percentage.
+-   Water that spills out does not count toward the target.
+-   The level succeeds when the required amount of water remains in the
+    glass for a short confirmation period.
+-   If the water stops or the level becomes impossible, the player can
+    retry.
+-   Drawing is limited by ink length, not by an arbitrary number of
+    strokes unless a level explicitly says so.
+
+3.  CONTROLS Desktop: click and drag to draw; release to start water
+    simulation. Mobile: touch and drag to draw; release to start
+    simulation. Buttons: Undo line, Clear lines, Restart, Pause. Provide
+    a clear ink meter while drawing.
+
+4.  GAME FLOW
+
+-   Level card shows the objective and any special rule.
+-   Tap Play or begin drawing.
+-   Player draws a supporting line, ramp, cup guide or barrier.
+-   Water simulation starts when drawing is released or the player
+    presses Start.
+-   Glass fill meter updates.
+-   Success triggers a happy-glass animation and results screen.
+-   Failure offers retry and a hint option.
+-   Next level unlocks after success.
+
+5.  LEVEL PROGRESSION — FIRST 10 LEVELS
+6.  First Drop: tap directly above glass; teach drawing one simple ramp.
+7.  Gentle Slope: source is offset; draw a slanted guide into the glass.
+8.  The Gap: water must cross a gap using a short bridge-like line.
+9.  Around the Wall: route water around a fixed obstacle.
+10. Save the Splash: use a small barrier to prevent water from bouncing
+    out.
+11. Two-Step Route: guide water along two surfaces before it reaches the
+    glass.
+12. Narrow Passage: route water through a constrained opening.
+13. Moving Obstacle: introduce one slow-moving obstacle with predictable
+    motion.
+14. Limited Ink: solve a more complex route with a tighter drawing
+    budget.
+15. The Perfect Pour: combine routing, containment and ink efficiency in
+    a final challenge.
+
+Later levels may introduce fans, portals, switches, rotating platforms,
+multiple water sources or special glass shapes. Introduce only one new
+mechanic at a time.
+
+6.  STARS AND SCORING
+
+-   One star for filling the glass successfully.
+-   Additional stars for using less ink or completing an optional
+    challenge.
+-   Track best ink usage and completion time.
+-   Hints may reveal a suggested drawing region or strategy.
+-   Avoid requiring a single exact drawing solution; allow creative
+    valid solutions.
+
+7.  VISUAL AND AUDIO DIRECTION
+
+-   Friendly, colourful puzzle presentation with a clean playfield.
+-   Glass has expressive eyes and a happy reaction when filled.
+-   Water should be visually readable, with a clear fill line.
+-   Drawn lines should have a consistent thickness and visible ink
+    budget.
+-   Backgrounds remain uncluttered so the water path is easy to
+    understand.
+-   Sound: water pour, glass fill, success, failure and button feedback.
+-   Include mute and reduced-motion settings.
+
+8.  PHYSICS AND FAIRNESS
+
+-   Water simulation must be stable and predictable.
+-   Lines should behave as solid barriers after drawing.
+-   Prevent players from drawing outside the permitted play area.
+-   Define whether lines can overlap the glass or water source; show
+    this rule clearly.
+-   Use a consistent fill threshold for each level.
+-   Avoid tiny precision requirements on mobile.
+-   Provide restart because physics puzzles may have many possible
+    solutions.
+-   Ensure each designed level has at least one tested solution.
+
+9.  TECHNICAL PLAN
+
+-   Use Phaser 3 with a physics engine suitable for 2D rigid-body
+    simulation, such as Matter.js integration.
+-   Use TypeScript for level rules, drawing input and game state.
+-   Water can be represented by a controlled group of small particles or
+    a carefully tuned fluid-like simulation.
+-   For a first prototype, use particles with gravity and collision
+    rather than attempting a full fluid simulation.
+-   Drawn lines become static physics bodies after the player releases.
+-   Track ink by total line length.
+-   Track water inside the glass using particle count or a stable
+    fill-volume approximation.
+-   Use fixed simulation steps where possible for consistency.
+-   Level layouts should be data-driven and stored as JSON.
+-   Test performance on mid-range mobile devices; limit particle count
+    and use pooling.
+
+10. FIRST RELEASE CHECKLIST [ ] Player can draw with mouse and touch. [
+    ] Ink length is measured correctly. [ ] Drawn lines become solid
+    barriers. [ ] Water flows under gravity. [ ] Water collides with
+    lines and glass. [ ] Fill percentage updates consistently. [ ]
+    Success threshold triggers correctly. [ ] Spilled water does not
+    count as filled. [ ] Restart and clear-lines work. [ ] Ten levels
+    each have a tested solution. [ ] Simulation performs smoothly on
+    target devices.
+
+11. BUILD MILESTONES A. Prototype one glass, one tap and particle
+    water. B. Add drawing input, line physics and ink meter. C. Add fill
+    detection and success / failure logic. D. Build and validate the
+    first ten levels. E. Polish character reactions, sound, hints and
+    mobile performance.
+
+END — HAPPY GLASS

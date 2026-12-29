@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bg-primary: #080B09;
+  --bg-secondary: #101612;
+  --bg-card: #141C17;
+  --green-primary: #75E36A;
+  --green-secondary: #39B54A;
+  --text-primary: #F2F5F2;
+  --text-muted: #9BA79D;
+  --border-subtle: #26342A;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--green-primary);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.yoda-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(38, 52, 42, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 52, 42, 0.25) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.yoda-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+}
+
+.yoda-glow-subtle {
+  box-shadow: 0 0 32px rgba(117, 227, 106, 0.09);
+}

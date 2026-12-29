@@ -1,0 +1,110 @@
+ARROW ESCAPE GAME DESIGN DOCUMENT — VERSION 1.0
+
+1.  CONCEPT Arrow Escape is a relaxing but increasingly challenging
+    logic puzzle. The board contains arrows pointing in different
+    directions. The player must remove every arrow from the board by
+    selecting arrows whose path in the direction they point is clear. If
+    another arrow blocks the path, that arrow cannot leave yet.
+
+Core fantasy: clear the board one smart move at a time. Genre: logic /
+spatial reasoning puzzle. Mode: single-player, level-based. Platform:
+browser desktop and mobile.
+
+2.  CORE RULES
+
+-   Each arrow occupies a cell or a defined tile on the puzzle board.
+-   Every arrow has a direction: up, down, left or right.
+-   An arrow can be removed only when its forward path to the board edge
+    is unobstructed.
+-   Selecting a blocked arrow gives gentle feedback and does not remove
+    it.
+-   A valid selection animates the arrow moving off the board.
+-   The level is complete when all arrows have been removed.
+-   The player may undo a limited number of moves or restart the level.
+-   The puzzle must never generate an unsolvable board.
+
+3.  CONTROLS Desktop: click an arrow to attempt its move. Mobile: tap an
+    arrow. Optional accessibility: keyboard focus and Enter/Space to
+    select. Buttons: Undo, Restart, Hint, Pause.
+
+4.  GAME FLOW
+
+-   Title / level map.
+-   Short level intro and objective.
+-   Puzzle board appears.
+-   Player selects arrows in a valid order.
+-   Remaining-arrow counter updates.
+-   Completion animation and results appear.
+-   Next level unlocks.
+
+5.  LEVEL PROGRESSION World 1 — Learn the Rules
+6.  First Exit: 4 arrows, one obvious order.
+7.  Two Choices: 6 arrows, two valid first moves.
+8.  The Blocker: 8 arrows, teach that a blocked arrow must wait.
+9.  Crossroads: 10 arrows, intersecting paths.
+10. Clean Sweep: 12 arrows, introduce a longer dependency chain.
+
+World 2 — Think Ahead 06. Tight Corners: 14 arrows near board edges. 07.
+The Long Lane: 16 arrows with long unobstructed paths. 08. Four-Way
+Knot: 18 arrows pointing in all directions. 09. No Easy Exit: 20 arrows
+with several dependent moves. 10. The Escape Grid: 22 arrows, multi-step
+puzzle.
+
+World 3 — Mastery (future expansion) Introduce larger boards, limited
+hints, move challenges and daily puzzles.
+
+6.  SCORING AND REWARDS
+
+-   One star for completing the level.
+-   Bonus stars for completing under a target move count or time.
+-   Track best time and fewest taps.
+-   Award streaks for consecutive daily puzzles.
+-   Hints should explain a useful next move rather than solve the whole
+    board.
+
+7.  VISUAL AND AUDIO DIRECTION
+
+-   Clean, high-contrast board with a dark or warm neutral background.
+-   Arrows use clear silhouettes and distinct directional shapes.
+-   Available arrows brighten on hover/focus.
+-   Blocked selections show a short shake or soft pulse.
+-   Successful exits use a quick slide and subtle particle trail.
+-   Calm click, slide and completion sounds; provide mute control.
+-   Avoid relying on colour alone to communicate direction.
+
+8.  DIFFICULTY AND FAIRNESS
+
+-   Early levels teach one rule at a time.
+-   Later levels increase board size and dependency depth.
+-   Hints should be available without shame or harsh penalties.
+-   Validate solvability before publishing each level.
+-   Provide undo and restart at all times.
+-   Avoid tiny tap targets on mobile.
+
+9.  TECHNICAL PLAN
+
+-   React interface for menus, level map and HUD.
+-   TypeScript puzzle model containing arrow ID, position, direction and
+    state.
+-   Board renderer using CSS Grid or SVG.
+-   A path-check function determines whether an arrow’s forward ray
+    intersects another active arrow.
+-   Level data stored as JSON.
+-   A level validator checks that a sequence of legal moves clears the
+    board.
+-   Local storage saves unlocked levels, stars and settings.
+-   Later: account sync and global completion leaderboard.
+
+10. FIRST RELEASE CHECKLIST [ ] Board renders correctly on desktop and
+    mobile. [ ] Four arrow directions work. [ ] Blocked arrows cannot be
+    removed. [ ] Valid arrows animate off the board. [ ] Undo and
+    restart work. [ ] Ten levels are solvable. [ ] Hints identify a
+    legal move. [ ] Progress saves locally. [ ] Audio can be muted. [ ]
+    Completion and level-unlock flow works.
+
+11. BUILD MILESTONES A. Build one test board and path detection. B. Add
+    selection feedback, animation and undo. C. Create and validate the
+    first ten levels. D. Add level map, stars, hints and save system. E.
+    Polish mobile interactions, accessibility and sound.
+
+END — ARROW ESCAPE

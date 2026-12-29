@@ -1,0 +1,94 @@
+SNAKE GAME DESIGN DOCUMENT — VERSION 1.0
+
+1.  CONCEPT A modern browser version of the classic Snake game. The
+    player guides a snake around a grid, eats food, grows longer and
+    avoids walls and its own body. The objective is to achieve the
+    highest score possible.
+
+Genre: arcade / reflex. Mode: single-player endless score attack, with
+optional fixed-length challenges. Platform: browser desktop and mobile.
+
+2.  CORE RULES
+
+-   Snake moves continuously in one of four directions.
+-   Player changes direction before the next movement step.
+-   The snake grows when it eats food.
+-   Each food item increases the score.
+-   Hitting a wall or the snake’s own body ends the run.
+-   The snake cannot instantly reverse into itself.
+-   Food must spawn in an unoccupied cell.
+-   Speed may increase gradually as score rises, within a fair cap.
+
+3.  CONTROLS Desktop: Arrow keys or WASD. Mobile: swipe direction or an
+    on-screen directional pad. Optional: Space to pause; Enter to start
+    or restart. Include a settings option for control sensitivity and
+    swipe behaviour.
+
+4.  GAME FLOW
+
+-   Start screen with Play, How to Play and Settings.
+-   Game begins with a short countdown.
+-   Food appears on the grid.
+-   Score and best score remain visible.
+-   Pause overlay offers Resume, Restart and Exit.
+-   Game-over screen shows score, best score and retry action.
+
+5.  GAME MODES Classic: traditional walls and self-collision. Timed Run:
+    score as much as possible before time expires. Obstacle Run: fixed
+    obstacles appear on selected boards. Daily Challenge: a fixed seed
+    and target score for all players. For the first release, implement
+    Classic first; add other modes later.
+
+6.  DIFFICULTY AND PROGRESSION
+
+-   Beginner: slower starting speed and larger board.
+-   Normal: classic speed progression.
+-   Expert: faster starting speed and quicker progression.
+-   Optional challenge goals: reach a target score, survive for a time
+    or fill a target number of cells. Difficulty must be selectable and
+    must not secretly change during a run.
+
+7.  SCORING
+
+-   Food: +10 points as a baseline.
+-   Bonus food may be introduced later with a timer.
+-   Track current score, personal best and longest snake.
+-   Leaderboards should separate difficulty and game mode.
+-   Daily challenge rankings should use the same seed and rules for all
+    players.
+
+8.  VISUAL AND AUDIO DIRECTION
+
+-   Crisp grid with a clearly visible snake head and body.
+-   Give the head a direction cue such as eyes or a pointed shape.
+-   Food should be distinct from the background.
+-   Smooth but grid-accurate movement.
+-   Optional skins are cosmetic only.
+-   Sounds: food pickup, turn, pause and game over.
+-   Include reduced-motion and mute options.
+
+9.  TECHNICAL PLAN
+
+-   Use TypeScript for game state and rules.
+-   Use Phaser 3 or a lightweight Canvas renderer; Phaser is preferred
+    if this game shares an engine layer with other arcade games.
+-   Run movement on a fixed tick rather than frame-dependent movement.
+-   Store snake segments as grid coordinates.
+-   Validate turns to prevent illegal reverse movement.
+-   Spawn food by selecting from unoccupied cells.
+-   Save best score and settings locally.
+-   Later: submit scores to a server with validation and rate limits.
+
+10. FIRST RELEASE CHECKLIST [ ] Snake moves on a consistent grid. [ ]
+    Direction changes are responsive. [ ] Reverse-direction exploit is
+    prevented. [ ] Food never spawns inside the snake. [ ] Growth and
+    scoring work. [ ] Wall and self-collision work. [ ] Pause and
+    restart work. [ ] Keyboard and mobile controls work. [ ] Best score
+    persists. [ ] Game-over screen works.
+
+11. BUILD MILESTONES A. Grid, snake movement and food. B. Growth,
+    collisions and scoring. C. Speed progression and game states. D.
+    Mobile controls, menus and sound. E. Save best score and test edge
+    cases.
+
+END — SNAKE

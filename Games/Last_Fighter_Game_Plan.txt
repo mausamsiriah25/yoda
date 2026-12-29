@@ -1,0 +1,385 @@
+THE LAST FIGHTER GAME DESIGN DOCUMENT — VERSION 1.0 Project
+type: Original 2D single-player browser fighting game Visual identity:
+Crimson Red / Black Primary characters: HERO (red) and NVP (black)
+
+============================================================ 1. GAME
+OVERVIEW ============================================================
+
+HERO vs NVP is a 2D side-view arcade fighting game designed for a
+browser-based gaming community. The player controls HERO, a red stickman
+fighter, and battles NVP, a black stickman enemy and the forces under
+NVP’s control.
+
+The game combines easy-to-learn controls with satisfying combat depth:
+movement, jumping, crouching, blocking, punches, kicks, weapon attacks,
+combos, special moves and boss encounters. Each level introduces a new
+challenge, enemy behaviour, arena or weapon.
+
+The game should feel like a polished arcade fighting experience. Its
+health bars, round timer, player labels, combo feedback and dramatic
+K.O. presentation may take inspiration from classic fighting-game
+conventions, including the energy of Ultra Street Fighter IV, while all
+artwork, characters, interface layouts, sounds, animations and branding
+remain original.
+
+Core experience: - Start quickly and understand the controls
+immediately. - Fight through a sequence of increasingly difficult
+levels. - Learn enemy patterns and choose the right moment to attack. -
+Unlock and use different weapons as the campaign progresses. - Earn a
+score based on performance. - Defeat the final boss and complete the
+campaign.
+
+Target platform: Desktop browser first, with responsive mobile controls
+planned from the beginning.
+
+============================================================ 2. VISUAL
+DIRECTION AND IDENTITY
+============================================================
+
+Primary palette: - HERO red: vivid crimson / deep scarlet. - NVP black:
+near-black with charcoal highlights. - Background: dark red, black and
+muted crimson gradients. - Effects: controlled red, orange, white and
+occasional electric accents. - UI text: white, with red or amber
+highlights for important states.
+
+HERO: - Red stickman silhouette with a distinctive head, body and limb
+proportions. - Clear readable poses and strong attack silhouettes. - Red
+energy trail on selected attacks. - A recognizable victory pose and
+damage reaction.
+
+NVP: - Black stickman silhouette with subtle dark-grey edge lighting. -
+More intimidating posture and heavier attack animations. - Later NVP
+variants can have glowing eyes, armour details or weapon effects. - NVP
+should remain visually readable against dark backgrounds.
+
+Environments: - Use dark arenas with red atmospheric lighting. - Each
+level should have a distinct visual identity and silhouette. - Keep the
+fighting area uncluttered so players can read attacks. - Background
+scenery must not obscure fighters or gameplay effects.
+
+============================================================ 3. CORE
+GAMEPLAY LOOP
+============================================================
+
+1.  Player opens the game and reaches the title screen.
+2.  Player selects START CAMPAIGN or LEVEL SELECT (unlocked levels
+    only).
+3.  A short level-intro card identifies the location and enemy threat.
+4.  The level loads with HERO on the left and the enemy on the right.
+5.  The round intro appears, followed by a countdown.
+6.  Player fights using movement, attacks, defence and available
+    weapons.
+7.  When an enemy’s health reaches zero, the game triggers a brief
+    hit-stop, dramatic K.O. presentation and victory sequence.
+8.  The results screen displays score, time, damage received, combo
+    record and rewards.
+9.  The next level unlocks after victory.
+10. On defeat, the player can retry the level.
+
+Campaign progress should save locally in the first release.
+Account-based cloud saving can be added later through the gaming
+platform.
+
+============================================================ 4. COMBAT
+SYSTEM ============================================================
+
+Movement: - Move left and right. - Jump and perform a directional
+jump. - Crouch. - Turn automatically to face the opponent. - Add a short
+dodge or dash after the basic movement feels reliable.
+
+Attacks: - Light punch: fast, low damage, useful for starting combos. -
+Heavy punch: slower, stronger and easier to punish if missed. - Light
+kick: quick mid-range attack. - Heavy kick: slower attack with greater
+knockback. - Air attack: attack while jumping. - Weapon attack: changes
+according to the currently equipped weapon. - Special attack: consumes a
+limited energy resource.
+
+Defence: - Block incoming attacks while grounded. - Crouch to avoid
+selected high attacks. - Jump over selected low attacks. - Dodge or dash
+can be introduced after the core combat is balanced.
+
+Combat rules: - Attacks have startup, active and recovery frames. -
+Hitboxes should be separate from character artwork. - A successful hit
+applies damage, hit-stun and appropriate knockback. - Blocking reduces
+or prevents damage according to attack type. - Fighters should not pass
+through each other during close combat. - Combo windows should reward
+timing without allowing endless attacks. - Add a short hit-stop on
+strong hits to make impacts feel powerful. - Avoid unavoidable attacks;
+important enemy attacks should have readable cues.
+
+Suggested keyboard controls: - A / D: move left / right - W: jump - S:
+crouch - J: light punch - K: heavy punch - U: light kick - I: heavy
+kick - L: block - Shift: dash / dodge (if enabled) - O: special attack
+
+Controls must be remappable in a future settings screen. Mobile touch
+controls should provide a directional pad and clearly separated attack
+buttons.
+
+============================================================ 5. ARCADE
+FIGHTING HUD
+============================================================
+
+Create an original arcade-style HUD inspired by classic fighting games.
+
+Top-left: - HERO name and player indicator. - HERO health bar,
+predominantly red. - HERO energy / special meter. - Optional player icon
+or portrait.
+
+Top-right: - NVP name and enemy indicator. - NVP health bar,
+predominantly dark with a clear contrasting fill. - NVP energy / special
+meter when relevant. - Enemy icon or portrait.
+
+Top-centre: - Large round timer. - Level or round indicator. - Optional
+round-win markers for multi-round boss fights.
+
+During combat: - Combo counter appears near the fighter performing the
+combo. - Damage feedback is clear but not visually overwhelming. -
+Weapon name or weapon icon appears when equipped. - Special meter
+flashes when a special move becomes available.
+
+End of fight: - Brief dramatic freeze / hit-stop. - Large original K.O.
+typography with a strong impact animation. - Victory or defeat label. -
+Results panel with score, time, damage received and best combo.
+
+The HUD must remain readable at common desktop and mobile screen sizes.
+Do not reproduce the exact USFIV interface, logos, fonts or artwork.
+
+============================================================ 6. WEAPONS
+AND PICKUP RULES
+============================================================
+
+Weapons are introduced gradually. Each weapon should have a distinct
+range, attack speed, damage profile, animation and strategic trade-off.
+
+Proposed weapon set: - Training baton: short range, fast attacks;
+introductory weapon. - Wooden staff: medium range, balanced speed and
+reach. - Dual short blades: fast multi-hit attacks, short range. - Heavy
+hammer: slow wind-up, high impact and knockback. - Energy blade: fast,
+distinctive energy trail; limited special charge. - Final-level power
+weapon: temporary, story-specific weapon with a strong visual effect and
+carefully balanced damage.
+
+Weapon rules: - Weapons can be picked up from marked locations or
+awarded at level start. - A weapon has a defined attack set and recovery
+timing. - Some weapons can have limited durability or a limited-use
+special attack. - The player should be able to drop or switch a weapon
+where the level allows. - Enemy weapons must be telegraphed and fair to
+avoid. - Do not let weapon damage make basic combat irrelevant.
+
+============================================================ 7.
+CAMPAIGN: FIRST 10 LEVELS
+============================================================
+
+LEVEL 01 — THE TRAINING YARD Location: Abandoned red-lit training
+ground. Enemy: Basic NVP trainee. Weapon: No weapon; fists only.
+Purpose: Teach movement, jumping, punching, kicking and blocking.
+Challenge: Defeat one simple enemy with predictable attacks. Unlock:
+Training baton becomes available for later levels. Boss: None.
+Difficulty: Very easy.
+
+LEVEL 02 — BACK ALLEY BRAWL Location: Narrow city alley with crimson
+signs and rain. Enemies: Two basic NVP fighters, faced in sequence.
+Weapon: Training baton. Purpose: Introduce weapon pickup and weapon
+range. Challenge: Learn to manage space and avoid being surrounded.
+Unlock: Wooden staff. Difficulty: Easy.
+
+LEVEL 03 — THE ROOFTOP Location: High-rise rooftop at night, red warning
+lights and distant skyline. Enemies: Agile NVP fighters. Weapon: Wooden
+staff. Purpose: Introduce faster enemies and more frequent jumping.
+Challenge: Read incoming attacks and use reach effectively. Unlock: Dash
+/ dodge mechanic, if not already introduced. Difficulty: Easy to
+moderate.
+
+LEVEL 04 — THE IRON DOJO Location: Dark martial-arts hall with red
+banners. Enemy: NVP martial-arts specialist. Weapon: Unarmed combat,
+with a staff pickup available. Purpose: Teach blocking, counter-attacks
+and combo timing. Challenge: The specialist blocks predictable attacks
+and punishes careless play. Unlock: Dual short blades. Difficulty:
+Moderate.
+
+LEVEL 05 — FACTORY ZERO Location: Industrial factory with moving
+machinery in the background. Enemies: Armoured NVP guards. Weapon: Dual
+short blades. Purpose: Introduce armoured enemies and stronger defensive
+behaviour. Challenge: Break enemy defence using varied attacks and
+well-timed combos. Unlock: Heavy hammer. Difficulty: Moderate.
+
+LEVEL 06 — THE UNDERGROUND ARENA Location: Underground fight club with a
+crowd silhouette and red spotlights. Enemy: Arena champion. Weapon:
+Heavy hammer. Purpose: First major one-on-one duel. Challenge: The
+champion has a large health pool, heavy attacks and punish windows.
+Unlock: Energy meter upgrade or a special-move tutorial. Difficulty:
+Moderate to hard.
+
+LEVEL 07 — THE BLACKOUT ZONE Location: Dark power station with
+intermittent lights and red emergency lighting. Enemies: NVP shadow
+fighters. Weapon: Player chooses between staff and dual blades. Purpose:
+Introduce enemies with varied attack timing and movement. Challenge:
+Identify silhouettes and attack cues; keep the arena readable. Unlock:
+Energy blade. Difficulty: Hard.
+
+LEVEL 08 — THE RED DISTRICT Location: Neon city street under NVP
+control. Enemies: Mixed group of agile and armoured NVP fighters, faced
+in waves. Weapon: Energy blade. Purpose: Test mastery of movement,
+defence, combos and weapon choice. Challenge: Survive multiple waves
+with limited recovery between fights. Unlock: Final arena access.
+Difficulty: Hard.
+
+LEVEL 09 — THE NVP FORTRESS Location: NVP headquarters, a large
+black-and-red combat chamber. Enemy: Elite NVP guardian. Weapon: Player
+selects one previously unlocked weapon. Purpose: Final skill check
+before the boss. Challenge: The guardian changes attack patterns at
+health thresholds and uses clearly telegraphed heavy attacks. Unlock:
+Final boss encounter. Difficulty: Very hard.
+
+LEVEL 10 — THE LAST FIGHTER Location: A dramatic crimson arena inside
+the fortress. Boss: NVP — the main antagonist. Weapon: Player’s selected
+weapon plus a temporary final-level power weapon that is earned during
+the encounter. Purpose: Campaign finale. Boss phases: - Phase 1: NVP
+uses basic attacks and tests the player’s defence. - Phase 2: At a
+health threshold, NVP becomes faster and adds new attack patterns. -
+Phase 3: NVP uses a powerful signature move with a clear warning and
+counter window. Final moment: A decisive final hit triggers dramatic
+hit-stop, the K.O. presentation and the campaign victory sequence.
+Reward: Campaign completion badge, final score and unlocked replay /
+challenge mode. Difficulty: Very hard / boss.
+
+============================================================ 8. ENEMY
+AND BOSS DESIGN
+============================================================
+
+Enemy archetypes: - Trainee: basic movement and simple attacks. - Agile
+fighter: fast movement, quick attacks and lower health. - Guard: slower
+movement, blocking and armoured defence. - Weapon specialist: uses a
+distinct weapon with readable attack cues. - Champion: high health,
+punishing attacks and a small set of patterns. - Elite guardian: mixes
+multiple behaviours and changes patterns. - NVP boss: multi-phase
+encounter with signature attacks.
+
+Every enemy attack must have a readable anticipation animation.
+Difficulty should come from timing, spacing and pattern variation, not
+unfair damage.
+
+============================================================ 9. SCORING,
+REWARDS AND PROGRESSION
+============================================================
+
+Each completed level records: - Completion time. - Damage received. -
+Highest combo. - Enemies defeated. - Weapon used. - Final score and
+rank.
+
+Possible rank grades: D, C, B, A, S.
+
+Score should reward: - Winning the fight. - Efficient completion. -
+Varied combos. - Successful defence and counters. - Avoiding unnecessary
+damage.
+
+Unlocks: - New weapons. - Character colour accents or cosmetic trails. -
+Arena variations. - Achievements and campaign badges.
+
+Cosmetics should not provide unfair combat advantages.
+
+============================================================ 10. MENUS
+AND GAME SCREENS
+============================================================
+
+Title screen: - HERO vs NVP title treatment. - Animated red HERO and
+black NVP silhouettes. - START GAME, CONTINUE, LEVEL SELECT, HOW TO PLAY
+and SETTINGS.
+
+Level select: - Ten level cards connected as a campaign path. - Locked
+levels clearly marked. - Completed levels show best rank and score. -
+Replay completed levels at any time.
+
+Gameplay screen: - Arena, fighters, HUD, timer, combo feedback and
+weapon display.
+
+Pause screen: - Resume. - Restart level. - Controls. - Settings. - Exit
+to menu.
+
+Results screen: - Victory / defeat. - K.O. moment. - Score, time, combo
+and damage statistics. - Retry or continue.
+
+============================================================ 11. AUDIO
+AND GAME FEEL
+============================================================
+
+Audio direction: - Punch and kick impact sounds with distinct light and
+heavy variations. - Weapon-specific swing and impact sounds. - Jump,
+land, block and dodge sounds. - Short level-intro stingers. - Original
+energetic background music. - Dramatic but original K.O. sound and
+victory music.
+
+Game-feel effects: - Brief hit-stop on strong attacks. - Controlled
+camera shake on heavy impacts. - Screen flash used sparingly. - Red
+attack trails and impact particles. - Slow-motion finish for selected
+final hits. - Distinct victory and defeat animations.
+
+All sounds and music must be original or properly licensed for
+redistribution.
+
+============================================================ 12.
+TECHNICAL IMPLEMENTATION PLAN
+============================================================
+
+Recommended implementation: - Next.js + TypeScript for the gaming
+platform shell, menus and game page. - Phaser 3 for the actual 2D
+fighting game scene. - Custom-drawn or properly licensed stickman
+artwork and animation. - A state-machine-based fighter controller. -
+Separate combat, input, enemy AI, weapon, HUD and level modules. - Local
+storage for first-version campaign progress and settings. - Supabase
+integration later for accounts, cloud saves and leaderboards.
+
+Suggested game states: BOOT MAIN_MENU LEVEL_INTRO FIGHT_START FIGHTING
+PAUSED PLAYER_VICTORY PLAYER_DEFEAT RESULTS
+
+Suggested fighter states: IDLE WALK JUMP CROUCH BLOCK ATTACK HIT_STUN
+KNOCKDOWN GET_UP VICTORY DEFEAT
+
+Important technical requirements: - Fixed and predictable combat update
+logic. - Consistent collision and hitbox handling. - Clear separation
+between visual animation and combat rules. - Keyboard support first;
+touch controls after the desktop prototype works. - Responsive game
+canvas and readable HUD. - Performance testing on mid-range laptops and
+common mobile devices. - No online multiplayer in Version 1.0.
+
+============================================================ 13.
+DEVELOPMENT MILESTONES
+============================================================
+
+MILESTONE 1 — PLAYABLE PROTOTYPE Build one arena, HERO, one NVP enemy,
+movement, jumping, basic attacks, health bars, damage and a working win
+/ lose condition.
+
+MILESTONE 2 — COMBAT FOUNDATION Add blocking, kicks, hit-stun, combos,
+enemy AI, timer and improved hitboxes.
+
+MILESTONE 3 — WEAPONS Add weapon pickups, weapon-specific attacks,
+balancing and weapon UI.
+
+MILESTONE 4 — CAMPAIGN Build the ten level configurations, enemy
+variations, arenas and boss phases.
+
+MILESTONE 5 — PRESENTATION Add the title screen, level select, original
+arcade HUD, K.O. sequence, audio, victory / defeat screens and results.
+
+MILESTONE 6 — POLISH AND RELEASE Test controls, difficulty, collisions,
+mobile layout, performance, accessibility and save progress. Fix bugs
+before integrating the game into the public platform.
+
+============================================================ 14. VERSION
+1.0 ACCEPTANCE CHECKLIST
+============================================================
+
+[ ] HERO is visibly red and NVP is visibly black. [ ] The red / black
+visual identity is consistent across the game. [ ] The game runs in a
+browser without a separate download. [ ] Movement, jumping, crouching
+and attacks work reliably. [ ] Blocking and damage calculations work. [
+] Health bars update correctly. [ ] Enemy AI can attack, defend and be
+defeated. [ ] At least three distinct weapon types work. [ ] All ten
+campaign levels can be completed. [ ] The final NVP boss has multiple
+phases. [ ] Victory, defeat, K.O. and results screens work. [ ] Progress
+and unlocked levels save correctly. [ ] Keyboard controls work and
+mobile controls are usable. [ ] No major gameplay-breaking bugs remain.
+
+END OF DOCUMENT HERO vs NVP — THE LAST FIGHTER GAME DESIGN DOCUMENT —
+VERSION 1.0

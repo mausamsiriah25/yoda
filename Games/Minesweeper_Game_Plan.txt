@@ -1,0 +1,103 @@
+MINESWEEPER GAME DESIGN DOCUMENT — VERSION 1.0
+
+1.  CONCEPT A browser puzzle in which players reveal cells on a grid
+    while avoiding hidden mines. Number clues show how many mines touch
+    each revealed cell. The player wins by revealing every safe cell.
+
+Genre: logic / deduction puzzle. Mode: single-player. Platform: browser
+desktop and mobile.
+
+2.  CORE RULES
+
+-   The board contains hidden safe cells and a fixed number of mines.
+-   Revealing a mine ends the game.
+-   Revealing a safe cell displays the number of mines in its eight
+    neighbouring cells.
+-   A cell with zero neighbouring mines may automatically reveal
+    connected empty cells and their numbered borders.
+-   Players can flag cells they believe contain mines.
+-   The player wins when every non-mine cell is revealed.
+-   A flag is a note, not proof; incorrect flags do not count as
+    revealed safe cells.
+-   First-click safety should be enabled. Preferably the first click
+    also opens a useful area.
+
+3.  CONTROLS Desktop: left-click to reveal; right-click to flag. Mobile:
+    tap to reveal; long-press or a dedicated flag-mode toggle to flag.
+    Provide visible Reveal / Flag mode controls for touch devices.
+    Keyboard accessibility: focus cells and activate with Enter/Space;
+    provide a clear flag shortcut.
+
+4.  GAME FLOW
+
+-   Choose difficulty.
+-   Board is generated with first-click safety.
+-   Timer begins on the first reveal.
+-   Player reveals and flags cells.
+-   Mine counter updates based on flags placed.
+-   Victory or mine-triggered defeat displays a results overlay.
+-   Player can retry or choose another difficulty.
+
+5.  DIFFICULTY PRESETS Beginner: 9×9 grid, 10 mines. Intermediate: 16×16
+    grid, 40 mines. Expert: 30×16 grid, 99 mines. Custom mode can be
+    considered later. The layout should scale to screen size without
+    making cells too small to tap.
+
+6.  SCORING AND RECORDS
+
+-   Record completion time for each difficulty.
+-   Track games played, wins and win percentage.
+-   Optional score based on time and difficulty.
+-   Leaderboards must be separated by difficulty.
+-   Daily challenge can use a fixed board seed for fair comparison.
+-   Do not reward random guessing over logical play.
+
+7.  VISUAL AND AUDIO DIRECTION
+
+-   Clean grid with clear cell states: hidden, revealed, flagged and
+    questioned (optional).
+-   Numbers use distinct, high-contrast styling.
+-   Mines are visually clear after game over.
+-   Correct flags and incorrect flags should be distinguishable in the
+    final reveal.
+-   Subtle reveal and flag sounds; optional sound toggle.
+-   Avoid flashing effects and provide reduced-motion support.
+
+8.  USABILITY AND FAIRNESS
+
+-   First click must never be a mine.
+-   Explain the meaning of number clues in a short tutorial.
+-   Include restart and new-game controls.
+-   Avoid accidental reveal when a player intended to flag on mobile.
+-   Consider a question-mark marker only if it does not clutter the
+    first release.
+-   Timer should not penalize a paused game.
+
+9.  TECHNICAL PLAN
+
+-   TypeScript game engine with a grid of cell objects.
+-   Each cell stores isMine, adjacentMineCount, isRevealed and
+    isFlagged.
+-   Generate mines after the first click or regenerate until the
+    first-click safety rule is met.
+-   Compute neighbour counts after mine placement.
+-   Use flood-fill or breadth-first search to reveal connected zero
+    cells.
+-   Track revealed safe-cell count for victory detection.
+-   React or CSS Grid can render the board.
+-   Save best times and settings locally.
+-   Add server-side validation before accepting leaderboard records.
+
+10. FIRST RELEASE CHECKLIST [ ] Beginner, Intermediate and Expert boards
+    generate correctly. [ ] First click is safe. [ ] Adjacent mine
+    counts are correct. [ ] Zero-cell flood reveal works. [ ] Flag and
+    unflag work. [ ] Mine reveal triggers defeat. [ ] All safe cells
+    revealed triggers victory. [ ] Timer and mine counter work. [ ]
+    Mobile reveal and flag controls work. [ ] Best times persist.
+
+11. BUILD MILESTONES A. Grid model and mine generation. B. Neighbour
+    counts and reveal logic. C. Flood-fill, flags and win / lose
+    conditions. D. Difficulty selector, timer and responsive UI. E.
+    Tutorials, records and leaderboard readiness.
+
+END — MINESWEEPER
