@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { LogIn, UserPlus, KeyRound, Info } from 'lucide-react';
 import { getSupabaseBrowserClient, isSupabaseBrowserConfigured } from '@/lib/supabase/client';
 import { useYodaStore } from '@/store/useYodaStore';
@@ -8,10 +9,12 @@ import { useYodaStore } from '@/store/useYodaStore';
 type AuthTab = 'login' | 'signup' | 'forgot';
 
 export default function AuthPage() {
+  const router = useRouter();
   const [tab, setTab] = useState<AuthTab>('login');
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -40,22 +43,40 @@ export default function AuthPage() {
     const supabase = getSupabaseBrowserClient();
     if (!supabase) return;
 
-    if (tab === 'signup') {
-      const { error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: { data: { username: username.trim() } },
-      });
-      if (error) setErrorMsg(error.message);
-      else setStatusMsg('Check your email to verify your YODA account.');
-    } else if (tab === 'login') {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) setErrorMsg(error.message);
-      else setStatusMsg('Signed in successfully.');
-    } else {
-      const { error } = await supabase.auth.resetPasswordForEmail(email);
-      if (error) setErrorMsg(error.message);
-      else setStatusMsg('Password reset instructions sent if an account exists.');
+    setSubmitting(true);
+    try {
+      if (tab === 'signup') {
+        const { error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: { data: { username: username.trim() } },
+        });
+        if (error) setErrorMsg(error.message);
+        else setStatusMsg('Check your email to verify your YODA account.');
+      } else if (tab === 'login') {
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) {
+          setErrorMsg(error.message);
+          return;
+        }
+        if (data.session) {
+          const metaUsername =
+            (data.user?.user_metadata?.username as string | undefined)?.trim();
+          if (metaUsername) {
+            updateProfileIdentity(metaUsername, metaUsername);
+          }
+          // Redirect directly to YODA homepage after successful sign-in
+          router.push('/');
+          router.refresh();
+          return;
+        }
+      } else {
+        const { error } = await supabase.auth.resetPasswordForEmail(email);
+        if (error) setErrorMsg(error.message);
+        else setStatusMsg('Password reset instructions sent if an account exists.');
+      }
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -177,21 +198,22 @@ export default function AuthPage() {
 
           <button
             type="submit"
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#75E36A] py-2.5 text-sm font-semibold text-[#080B09] hover:bg-[#5fd454]"
+            disabled={submitting}
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#75E36A] py-2.5 text-sm font-semibold text-[#080B09] hover:bg-[#5fd454] disabled:opacity-60"
           >
             {tab === 'login' && (
               <>
-                <LogIn className="h-4 w-4" /> Sign In
+                <LogIn className="h-4 w-4" /> {submitting ? 'Signing In...' : 'Sign In'}
               </>
             )}
             {tab === 'signup' && (
               <>
-                <UserPlus className="h-4 w-4" /> Create Account
+                <UserPlus className="h-4 w-4" /> {submitting ? 'Creating Account...' : 'Create Account'}
               </>
             )}
             {tab === 'forgot' && (
               <>
-                <KeyRound className="h-4 w-4" /> Send Reset Link
+                <KeyRound className="h-4 w-4" /> {submitting ? 'Sending...' : 'Send Reset Link'}
               </>
             )}
           </button>
