@@ -1,0 +1,448 @@
+# YODA GAMES — COMPLETE LANDING PAGE UI TRANSFORMATION
+
+You are working on my existing project **YODA Games**.
+
+Your task is to redesign the existing landing page and navbar according to the attached visual reference. This is a UI/UX transformation of an existing working product, NOT a new project or a complete rewrite.
+
+**The attached image is the primary visual reference.** Follow its overall composition, branding placement, dark atmosphere, glowing game cards and navigation structure, but refine it into a premium, polished, responsive modern gaming platform.
+
+## 1. STRICT DEVELOPMENT RULES
+
+Before changing anything:
+
+- Inspect the existing project structure and understand its current components, styling system, game routes and dependencies.
+- Identify the existing game data and game-card components.
+- Preserve all existing game functionality, game logic, authentication, profiles, leaderboards, feedback, SEO, APIs and backend integrations.
+- Do not remove or break existing features.
+- Do not recreate existing games or replace working implementations with dummy content.
+- Reuse existing dependencies wherever possible. Avoid unnecessary packages.
+- Keep the implementation clean, modular, reusable and maintainable.
+
+Only redesign the UI and UX elements requested below.
+
+---
+
+## 2. BRAND IDENTITY — MIDNIGHT EMERALD
+
+Completely transition the landing page to the following colour palette:
+
+- Midnight background: `#071d16`
+- Deep emerald: `#0e3b2e`
+- Emerald surface: `#174d38`
+- Primary emerald: `#2e7d5b`
+- Mint accent: `#5ebe97`
+- Soft mint text: `#d6f7e8`
+
+### Visual direction
+
+The website should feel like:
+
+- A premium underground gaming arcade.
+- Dark, immersive and futuristic.
+- Minimal but visually rich.
+- Deep emerald surfaces with controlled ambient green illumination.
+- Elegant glass layers and subtle depth.
+- Smooth, tactile interactions.
+
+Use gradients, soft shadows, ambient lighting and translucent surfaces intelligently.
+
+Avoid:
+- Excessive neon green.
+- Overly bright backgrounds.
+- Random colourful gradients.
+- Cheap-looking glassmorphism.
+- Unnecessary decorative elements.
+- Generic gaming dashboard aesthetics.
+
+Maintain strong contrast and readability.
+
+---
+
+## 3. YODA GAMES LOGO AND NAVBAR
+
+Redesign the navbar to closely follow the attached reference.
+
+### Logo
+
+Create a distinctive **Yoda Games** wordmark positioned on the left side.
+
+Requirements:
+- Two-line stacked composition: "Yoda" above "Games".
+- Large, elegant, custom-looking typography.
+- Soft mint colour (`#d6f7e8`).
+- Strong visual identity.
+- Compact enough to work on mobile.
+- Make it clickable and link it to the homepage.
+
+Use an appropriate existing font or add a suitable font if genuinely necessary. The logo must be text-based and sharp, not an emoji or a generic gaming icon.
+
+### Navigation layout
+
+Desktop navbar:
+
+LEFT:
+- Yoda Games logo.
+
+CENTER:
+- LeaderBoard
+- Blogs
+- Feedback
+
+RIGHT:
+- Sign In
+- Play Now
+
+### Navbar styling
+
+- Dark emerald translucent background.
+- Thin emerald border.
+- Large horizontal layout.
+- Rounded pill-shaped action buttons.
+- White/mint navigation text.
+- Sign In: transparent dark button with emerald outline.
+- Play Now: bright emerald/mint filled button with dark text.
+- Smooth hover transitions.
+- Subtle backdrop blur.
+- Sticky positioning with appropriate scroll behaviour.
+
+All existing destinations and actions must continue working.
+
+### Mobile navbar
+
+Create a proper responsive navigation system.
+
+- Logo remains visible.
+- Navigation links collapse into an elegant menu.
+- Sign In and Play Now remain accessible.
+- Menu must be touch-friendly.
+- Avoid horizontal overflow.
+- Use an accessible menu button with proper keyboard and screen-reader support.
+
+---
+
+## 4. LANDING PAGE — GAMES FIRST, NOTHING ELSE
+
+This is the most important requirement.
+
+I DO NOT WANT A TRADITIONAL LANDING PAGE.
+
+Remove the following from the homepage:
+
+- Hero description.
+- Introductory paragraphs.
+- Marketing text.
+- Long welcome sections.
+- Feature explanations.
+- Statistics sections.
+- Promotional banners.
+- Unnecessary headings.
+- Large empty spaces.
+- Any other content that delays access to the games.
+
+**The landing page should immediately lead users to the game collection.**
+
+The visual structure should be:
+
+1. Navbar.
+2. Game card collection.
+3. Footer.
+
+No introductory content between the navbar and the games.
+
+The game collection should begin immediately below the navbar with carefully controlled spacing.
+
+Display every existing game exactly once in the primary collection:
+
+- 2048
+- Arrow Escape
+- Happy Glass
+- Last_Fighter
+- Minesweeper
+- Snake
+
+Use the existing game data and routes. Do not hardcode duplicate cards.
+
+---
+
+## 5. GAME TITLE CARDS — LAYERED GLASS + AMBIENT LIGHT
+
+Redesign every game card as an individual premium interactive surface.
+
+### Card appearance
+
+Use:
+
+- Layered glassmorphism.
+- Deep translucent emerald backgrounds.
+- Thin emerald borders.
+- Soft internal highlights.
+- Ambient green glow behind the card.
+- Rounded corners.
+- Subtle depth and layered shadows.
+- High-quality game thumbnail or existing game artwork.
+- Clear game title.
+
+The thumbnail must remain the primary visual element.
+
+The game title should be visually prominent, using a bold, modern arcade-inspired typography style.
+
+Avoid unnecessary descriptions inside the cards.
+
+### Ambient light
+
+Create a subtle radial ambient glow behind each card.
+
+The glow should:
+- Be visible against the midnight background.
+- React subtly to hover or pointer movement.
+- Stay within the emerald colour family.
+- Never overpower the thumbnail or title.
+
+### Card interactions
+
+On hover:
+- Slightly elevate the card.
+- Increase the ambient glow.
+- Reveal a subtle border highlight.
+- Add a controlled image zoom.
+- Use smooth spring-based transitions.
+
+On click:
+- Navigate to the existing game route.
+- Provide a satisfying tactile press interaction.
+
+Cards must also work properly on touch devices.
+
+---
+
+## 6. STACK RECEDE — GAME COLLECTION COMPOSITION
+
+Implement a sophisticated **Stack Recede** visual composition inspired by the reference image.
+
+The game collection should feel like a layered arcade wall rather than a conventional flat grid.
+
+Design direction:
+
+- Cards should have varying visual depth.
+- Use controlled scale and perspective.
+- Use subtle vertical and horizontal offsets.
+- Create a sense that cards are positioned at different distances.
+- Use ambient lighting to separate foreground and background layers.
+
+IMPORTANT:
+
+- Do not create duplicate game entries.
+- Do not make the layout confusing or difficult to navigate.
+- All six games must remain identifiable and accessible.
+- The layout must remain responsive.
+- On smaller screens, prioritize a clean, readable card grid rather than forcing desktop perspective effects.
+
+The Stack Recede effect must be tasteful, smooth and performance-friendly.
+
+---
+
+## 7. MAGNETIC BUTTONS
+
+Implement magnetic interactions on appropriate desktop buttons, especially:
+
+- Sign In.
+- Play Now.
+- Game cards.
+- Like buttons.
+
+Behaviour:
+
+- Elements should subtly move toward the pointer.
+- Use a small movement radius.
+- Smooth spring-like return when the pointer leaves.
+- Do not create excessive movement.
+- Disable or simplify magnetic movement on touch devices.
+- Respect reduced-motion preferences.
+
+The effect should feel premium, not distracting.
+
+---
+
+## 8. TAP PILL GLIDE
+
+Add a smooth pill-glide interaction to the navbar.
+
+When a navigation item is hovered or selected:
+
+- A subtle rounded pill or highlight should glide beneath or around the active item.
+- Movement should feel fluid.
+- Use spring-like easing.
+- Maintain the emerald colour theme.
+- Ensure the active page remains identifiable.
+
+The interaction must work with keyboard navigation as well as mouse interaction.
+
+---
+
+## 9. ORIGIN-AWARE MENU ON EVERY GAME CARD
+
+Every game card must support an origin-aware contextual menu.
+
+When the user opens a card menu:
+
+- The menu should appear near the interaction point.
+- It should feel connected to the card.
+- It should use the same layered glass visual language.
+- It should animate from its origin point.
+- It must reposition itself when near viewport edges.
+- It must never get clipped by the card container.
+- It must close when clicking outside or pressing Escape.
+
+Include relevant actions such as:
+
+- Play Game.
+- Like / Unlike.
+- View Game Details, only if an existing details route or appropriate view is available.
+
+Do not invent non-functional menu actions.
+
+Ensure the menu is accessible and works on mobile touch screens.
+
+---
+
+## 10. LIQUID HEART — LIKE BUTTON
+
+Add a beautiful animated heart-like button to every game card.
+
+Design it as a small floating glass pill or circular button, positioned tastefully over the game thumbnail.
+
+### Interaction
+
+- Clicking toggles Like / Unlike.
+- Use a smooth liquid-heart animation.
+- On liking, the heart should gently expand, fill and settle.
+- Add a subtle mint glow.
+- On unliking, reverse the animation smoothly.
+- Prevent the card navigation from triggering when the like button is clicked.
+
+### State
+
+- Reuse the existing authentication and backend infrastructure if available.
+- If the user is signed in, persist likes using the existing database architecture.
+- If the user is not signed in, provide a sensible guest experience using local persistence.
+- Do not create a new backend system unnecessarily.
+- Prevent duplicate likes.
+- Keep like state consistent after refresh.
+
+Do not display fabricated like counts.
+
+---
+
+## 11. SKELETON HANDOFF — LOADING EXPERIENCE
+
+Implement an elegant Skeleton Handoff loading experience for the game collection.
+
+Instead of showing blank spaces or generic loading spinners:
+
+- Display skeleton game cards matching the final card dimensions.
+- Use a subtle emerald shimmer.
+- Maintain the same grid layout while loading.
+- Transition smoothly from skeletons to actual game cards.
+- Avoid layout shifts.
+- Do not show skeletons unnecessarily when content is already available.
+
+The skeleton design must match the Midnight Emerald visual identity.
+
+---
+
+## 12. RUBBER BAND OVERSCROLL
+
+Add a polished scrolling experience.
+
+The intention is a subtle rubber-band feeling when the user reaches the beginning or end of the game collection.
+
+Requirements:
+
+- Keep native scrolling and accessibility intact.
+- Use platform-native overscroll behaviour where appropriate.
+- Avoid breaking browser scrolling.
+- Avoid JavaScript-based scroll hijacking.
+- Do not interfere with touch gestures or game controls.
+- Maintain smooth scrolling on mobile and desktop.
+
+Use the safest implementation compatible with the existing Next.js application.
+
+---
+
+## 13. RESPONSIVE DESIGN
+
+The entire experience must be designed for:
+
+- Large desktop screens.
+- Standard laptops.
+- Tablets.
+- Mobile phones.
+
+Desktop:
+- Use the expressive Stack Recede layout.
+- Maintain spacious composition.
+- Display cards with consistent visual proportions.
+
+Tablet:
+- Reduce card sizes and perspective effects.
+- Maintain balanced spacing.
+
+Mobile:
+- Use a clean two-column layout when space permits.
+- Use a single column on narrow screens if necessary.
+- Keep game titles readable.
+- Keep like buttons easy to tap.
+- Avoid clipped menus and overflowing content.
+- Make the navbar compact and usable.
+
+Do not simply scale down the desktop design. Adapt the layout intelligently.
+
+---
+
+## 14. PERFORMANCE AND ACCESSIBILITY
+
+- Use performant CSS transforms and opacity animations.
+- Avoid unnecessary re-renders.
+- Avoid expensive continuous pointer tracking.
+- Respect `prefers-reduced-motion`.
+- Maintain keyboard navigation.
+- Add visible focus states.
+- Use semantic HTML.
+- Maintain accessible button labels.
+- Avoid layout shifts.
+- Optimize game thumbnail loading.
+- Do not compromise game performance for decorative animations.
+
+---
+
+## 15. FINAL QUALITY CHECK
+
+After implementation:
+
+1. Run TypeScript checks.
+2. Run linting if configured.
+3. Run existing tests.
+4. Run a production build.
+5. Fix any errors introduced by your changes.
+6. Check all six game cards and their navigation.
+7. Test like/unlike interactions.
+8. Test contextual menus.
+9. Test navbar navigation.
+10. Test desktop, tablet and mobile layouts.
+11. Verify existing authentication and other application routes remain intact.
+
+Do not claim a test passed unless you actually ran it.
+
+## FINAL DESIGN PRINCIPLE
+
+The final website should feel like an immersive emerald gaming arcade.
+
+When someone opens YODA, they should immediately see the Yoda Games identity and the games themselves.
+
+No unnecessary words. No marketing paragraphs. No clutter.
+
+**Brand first. Games immediately. Beautiful interactions.**
+
+Use the attached screenshot as the visual direction, but deliver a more refined, consistent and production-quality implementation.
+
+Do not stop after creating a visual mockup. Implement the actual working UI in the existing project.

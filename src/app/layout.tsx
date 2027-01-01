@@ -30,7 +30,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-[#080B09] text-[#F2F5F2] antialiased selection:bg-[#75E36A] selection:text-[#080B09]">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Irish+Grover&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-screen bg-black text-[#ebfff0] antialiased selection:bg-[#39ff4d] selection:text-black">
         <div className="flex min-h-screen flex-col">
           <Navbar />
           <main className="flex-1">{children}</main>
